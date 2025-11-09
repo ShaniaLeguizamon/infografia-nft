@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema NFT - Infografía Compacta</title>
+    <title>Sistema de Credenciales Académicas NFTs</title>
     <style>
         * {
             margin: 0;
@@ -11,51 +11,83 @@
             box-sizing: border-box;
         }
         
-        body {
+        html, body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: white;
-            padding: 20px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            color: #1f2937;
+        }
+        
+        body {
+            padding: 15px;
+            min-height: 100vh;
         }
         
         .container {
-            max-width: 1000px;
+            max-width: 1200px;
             margin: 0 auto;
             background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
         }
         
         .header {
             background: linear-gradient(135deg, #FF7F3F 0%, #FF6B2C 100%);
             color: white;
-            padding: 20px;
+            padding: 30px 20px;
             text-align: center;
-            border-radius: 10px;
-            margin-bottom: 25px;
         }
         
         .header h1 {
-            font-size: 28px;
-            margin-bottom: 5px;
+            font-size: 24px;
+            margin-bottom: 8px;
             font-weight: bold;
         }
         
+        @media (min-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+        }
+        
         .header p {
-            font-size: 12px;
+            font-size: 14px;
             opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        
+        .header-subtitle {
+            font-size: 12px;
+            opacity: 0.85;
         }
         
         .content {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 15px;
-            margin-bottom: 25px;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 30px 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .content {
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 25px;
+                padding: 40px;
+            }
         }
         
         .actor-card {
             background: #f9fafb;
-            border-radius: 10px;
-            padding: 18px;
-            border-left: 4px solid;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-radius: 12px;
+            padding: 25px 20px;
+            border-left: 5px solid;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .actor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
         }
         
         .actor-card.estudiantes {
@@ -71,48 +103,52 @@
         }
         
         .actor-icon {
-            width: 45px;
-            height: 45px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 22px;
-            margin-bottom: 10px;
-            margin-left: auto;
-            margin-right: auto;
+            font-size: 28px;
+            margin: 0 auto 15px;
         }
         
         .estudiantes .actor-icon {
-            background: rgba(37, 99, 235, 0.1);
+            background: rgba(37, 99, 235, 0.15);
         }
         
         .universidades .actor-icon {
-            background: rgba(255, 127, 63, 0.1);
+            background: rgba(255, 127, 63, 0.15);
         }
         
         .verificadores .actor-icon {
-            background: rgba(16, 185, 129, 0.1);
+            background: rgba(16, 185, 129, 0.15);
         }
         
         .actor-card h2 {
             text-align: center;
-            font-size: 16px;
-            margin-bottom: 12px;
+            font-size: 18px;
+            margin-bottom: 20px;
             color: #1f2937;
             font-weight: bold;
         }
         
+        @media (min-width: 768px) {
+            .actor-card h2 {
+                font-size: 20px;
+            }
+        }
+        
         .benefit-item {
             display: flex;
-            margin-bottom: 10px;
+            margin-bottom: 16px;
             align-items: flex-start;
-            gap: 8px;
+            gap: 10px;
         }
         
         .benefit-icon {
-            width: 20px;
-            height: 20px;
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -120,7 +156,7 @@
             flex-shrink: 0;
             font-weight: bold;
             color: white;
-            font-size: 12px;
+            font-size: 14px;
         }
         
         .estudiantes .benefit-icon {
@@ -142,53 +178,113 @@
         .benefit-text strong {
             display: block;
             color: #1f2937;
-            font-size: 12px;
-            margin-bottom: 2px;
+            font-size: 13px;
+            margin-bottom: 3px;
             font-weight: 600;
+        }
+        
+        @media (min-width: 768px) {
+            .benefit-text strong {
+                font-size: 14px;
+            }
         }
         
         .benefit-text small {
             color: #6b7280;
-            font-size: 11px;
-            line-height: 1.3;
+            font-size: 12px;
+            line-height: 1.4;
         }
         
         .stats-section {
             background: linear-gradient(135deg, #2D3436 0%, #1f2937 100%);
             color: white;
-            padding: 20px;
+            padding: 30px 20px;
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
             text-align: center;
-            border-radius: 10px;
+        }
+        
+        @media (min-width: 768px) {
+            .stats-section {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 25px;
+                padding: 40px;
+            }
         }
         
         .stat {
-            padding: 15px 10px;
+            padding: 20px 15px;
         }
         
         .stat-number {
-            font-size: 24px;
+            font-size: 28px;
             font-weight: bold;
             color: #FF7F3F;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
+        }
+        
+        @media (min-width: 768px) {
+            .stat-number {
+                font-size: 32px;
+            }
         }
         
         .stat-label {
-            font-size: 11px;
+            font-size: 12px;
             opacity: 0.9;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 1px;
             font-weight: 500;
+        }
+        
+        .footer {
+            background: #f9fafb;
+            padding: 20px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 12px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        @media (min-width: 768px) {
+            .footer {
+                padding: 25px;
+                font-size: 13px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .header h1 {
+                font-size: 20px;
+            }
+            
+            .content {
+                padding: 20px 15px;
+                gap: 15px;
+            }
+            
+            .actor-card {
+                padding: 18px 15px;
+            }
+            
+            .stats-section {
+                padding: 20px 15px;
+                gap: 15px;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>🔗 Sistema NFT de Credenciales Académicas</h1>
-            <p>Beneficios para estudiantes, universidades y verificadores</p>
+            <h1>🔗 Sistema de Verificación de Credenciales Académicas NFTs</h1>
+            <p>Academic Credentials Verification System NFTs</p>
+            <p class="header-subtitle">Transformando la educación digital con blockchain</p>
         </div>
         
         <div class="content">
@@ -200,15 +296,15 @@
                     <div class="benefit-icon">✓</div>
                     <div class="benefit-text">
                         <strong>Control Total</strong>
-                        <small>Gestiona tus credenciales</small>
+                        <small>Gestiona tus credenciales de forma autónoma</small>
                     </div>
                 </div>
                 
                 <div class="benefit-item">
                     <div class="benefit-icon">✓</div>
                     <div class="benefit-text">
-                        <strong>Compartición Rápida</strong>
-                        <small>Enlace o código QR</small>
+                        <strong>Compartición Instantánea</strong>
+                        <small>Enlace o código QR único</small>
                     </div>
                 </div>
                 
@@ -216,15 +312,15 @@
                     <div class="benefit-icon">✓</div>
                     <div class="benefit-text">
                         <strong>Acceso Global</strong>
-                        <small>Desde cualquier lugar</small>
+                        <small>Verifica desde cualquier lugar</small>
                     </div>
                 </div>
                 
                 <div class="benefit-item">
                     <div class="benefit-icon">✓</div>
                     <div class="benefit-text">
-                        <strong>Seguridad</strong>
-                        <small>Criptografía blockchain</small>
+                        <strong>Seguridad Criptográfica</strong>
+                        <small>Blockchain descentralizado</small>
                     </div>
                 </div>
             </div>
@@ -237,14 +333,14 @@
                     <div class="benefit-icon">✓</div>
                     <div class="benefit-text">
                         <strong>Automatización</strong>
-                        <small>Smart contracts</small>
+                        <small>Smart contracts inteligentes</small>
                     </div>
                 </div>
                 
                 <div class="benefit-item">
                     <div class="benefit-icon">✓</div>
                     <div class="benefit-text">
-                        <strong>Anti-fraude</strong>
+                        <strong>Reducción de Fraude</strong>
                         <small>Inmutabilidad garantizada</small>
                     </div>
                 </div>
@@ -252,7 +348,7 @@
                 <div class="benefit-item">
                     <div class="benefit-icon">✓</div>
                     <div class="benefit-text">
-                        <strong>Eficiencia</strong>
+                        <strong>Eficiencia Operacional</strong>
                         <small>Menos trámites y costos</small>
                     </div>
                 </div>
@@ -261,7 +357,7 @@
                     <div class="benefit-icon">✓</div>
                     <div class="benefit-text">
                         <strong>Escalabilidad</strong>
-                        <small>Miles de diplomas</small>
+                        <small>Miles de diplomas diarios</small>
                     </div>
                 </div>
             </div>
@@ -273,8 +369,8 @@
                 <div class="benefit-item">
                     <div class="benefit-icon">✓</div>
                     <div class="benefit-text">
-                        <strong>Validación Instant.</strong>
-                        <small>Tiempo real</small>
+                        <strong>Validación Instantánea</strong>
+                        <small>Tiempo real en blockchain</small>
                     </div>
                 </div>
                 
@@ -289,7 +385,7 @@
                 <div class="benefit-item">
                     <div class="benefit-icon">✓</div>
                     <div class="benefit-text">
-                        <strong>Transparencia</strong>
+                        <strong>Transparencia Completa</strong>
                         <small>Acceso a metadatos</small>
                     </div>
                 </div>
@@ -297,7 +393,7 @@
                 <div class="benefit-item">
                     <div class="benefit-icon">✓</div>
                     <div class="benefit-text">
-                        <strong>Sin intermediarios</strong>
+                        <strong>Sin Intermediarios</strong>
                         <small>Verificación directa</small>
                     </div>
                 </div>
@@ -322,18 +418,12 @@
                 <div class="stat-label">Inmutable</div>
             </div>
         </div>
+        
+        <div class="footer">
+            <p><strong>Sistema de Verificación de Credenciales Académicas NFTs</strong></p>
+            <p>Ing. Ricardo Santa | Ing. Lizeth Shania Leguizamon | Ing. Paula Lorena Casallas</p>
+            <p>Universidad Libre - V Congreso XTIC 2025 | Soacha, Colombia</p>
+        </div>
     </div>
 </body>
 </html>
-```
-
----
-
-### **PASO 5: Commit (Guardar)**
-
-7. Baja hasta el botón **Commit new file**
-8. Escribe un mensaje como: `Agregar infografía interactiva`
-9. Haz clic en **Commit new file**
-```
-Commit message: Agregar infografía interactiva NFTs
-[Commit new file]
